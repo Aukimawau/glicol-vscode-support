@@ -1,0 +1,233 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Glicol",
+  "scopeName": "source.glicol",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#meta-block"
+    },
+    {
+      "include": "#javascript-block"
+    },
+    {
+      "include": "#chain-definition"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#sample-names"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.glicol",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "meta-block": {
+      "name": "meta.embedded.block.rhai",
+      "begin": "`",
+      "end": "`",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.glicol"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.glicol"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#rhai-syntax"
+        }
+      ]
+    },
+    "javascript-block": {
+      "name": "meta.embedded.block.javascript.glicol",
+      "begin": "##",
+      "end": "#",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.javascript.begin.glicol"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.javascript.end.glicol"
+        }
+      },
+      "patterns": [
+        {
+          "include": "source.js"
+        }
+      ]
+    },
+    "chain-definition": {
+      "patterns": [
+        {
+          "comment": "Reference chain definition (starts with ~)",
+          "match": "^\\s*(~)([a-zA-Z_][a-zA-Z0-9_]*)\\s*(:)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.glicol"
+            },
+            "2": {
+              "name": "variable.other.reference.definition.glicol"
+            },
+            "3": {
+              "name": "punctuation.separator.colon.glicol"
+            }
+          }
+        },
+        {
+          "comment": "Regular output chain definition",
+          "match": "^\\s*([a-zA-Z_][a-zA-Z0-9_]*)\\s*(:)",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.glicol"
+            },
+            "2": {
+              "name": "punctuation.separator.colon.glicol"
+            }
+          }
+        },
+        {
+          "comment": "Reference usage in parameters",
+          "match": "(~)([a-zA-Z_][a-zA-Z0-9_\\.]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.glicol"
+            },
+            "2": {
+              "name": "variable.other.reference.glicol"
+            }
+          }
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.chain.glicol",
+          "match": ">>"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.glicol",
+          "match": "\\b-?[0-9]+\\.?[0-9]*\\b"
+        }
+      ]
+    },
+    "sample-names": {
+      "patterns": [
+        {
+          "name": "string.quoted.other.sample.glicol",
+          "match": "\\\\[a-zA-Z0-9_]+"
+        }
+      ]
+    },
+    "rhai-syntax": {
+      "patterns": [
+        {
+          "name": "keyword.control.rhai",
+          "match": "\\b(if|else|while|for|in|loop|return|break|continue)\\b"
+        },
+        {
+          "name": "keyword.other.rhai",
+          "match": "\\b(let|const)\\b"
+        },
+        {
+          "name": "support.function.rhai",
+          "match": "\\b(sin|cos|tan|sqrt|abs|floor|ceil|round|exp|log|pow|min|max|PI|pad)\\b"
+        },
+        {
+          "name": "variable.language.rhai",
+          "match": "\\b(input|output|phase|sr|[a-z]|x1|x2|y1|y2|p|f|r|b|z)\\b"
+        },
+        {
+          "name": "constant.numeric.rhai",
+          "match": "\\b-?[0-9]+\\.?[0-9]*\\b"
+        },
+        {
+          "name": "keyword.operator.rhai",
+          "match": "(\\+|\\-|\\*|\\/|%|\\+=|\\-=|\\*=|\\/=|==|!=|<|>|<=|>=|&&|\\|\\||!)"
+        },
+        {
+          "name": "comment.line.double-slash.rhai",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.flow.glicol",
+          "match": "\\b(speed|choose|arrange)\\b"
+        },
+        {
+          "name": "keyword.control.oscillator.glicol",
+          "match": "\\b(sin|saw|squ|tri)\\b"
+        },
+        {
+          "name": "keyword.control.sequencer.glicol",
+          "match": "\\b(seq|imp)\\b"
+        },
+        {
+          "name": "keyword.control.synthesis.glicol",
+          "match": "\\b(sawsynth|squsynth|trisynth|bd|sn|hh|cp)\\b"
+        },
+        {
+          "name": "keyword.control.sampler.glicol",
+          "match": "\\b(sp|sample)\\b"
+        },
+        {
+          "name": "keyword.control.filter.glicol",
+          "match": "\\b(lpf|hpf|bpf|apf|peq|bell)\\b"
+        },
+        {
+          "name": "keyword.control.envelope.glicol",
+          "match": "\\b(envperc|adsr|env)\\b"
+        },
+        {
+          "name": "keyword.control.effect.glicol",
+          "match": "\\b(plate|reverb|delay|delayms|freeverb)\\b"
+        },
+        {
+          "name": "keyword.control.noise.glicol",
+          "match": "\\b(noiz|noise)\\b"
+        },
+        {
+          "name": "keyword.control.mixer.glicol",
+          "match": "\\b(mix|balance|pan)\\b"
+        },
+        {
+          "name": "keyword.control.math.glicol",
+          "match": "\\b(mul|add|sub|div)\\b"
+        },
+        {
+          "name": "keyword.control.meta.glicol",
+          "match": "\\b(meta)\\b"
+        }
+      ]
+    }
+  }
+}
+
